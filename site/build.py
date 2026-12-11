@@ -543,13 +543,18 @@ def build_project(p, idx):
                 body, root, f"projects/{p['slug']}/", "projpage")
 
 
+# Path the site is served from (GitHub Pages project site). The 404 page is
+# served at any depth, so its links must be absolute from this base.
+BASE_PATH = "/few-website/"
+
+
 def build_404():
     body = """<section class="sec nf-sec"><div class="wrap">
 <p class="label mono"><span>404</span> not found</p>
 <h1>This page doesn't exist.</h1>
 <p class="lead">Try the project index instead.</p>
-<a class="btn btn-ink" href="/">Back to the home page</a></div></section>"""
-    return page("Not found | Apratim Phadke", "Page not found.", body, "/", "404.html", "nf")
+<a class="btn btn-ink" href=""" + BASE_PATH + """">Back to the home page</a></div></section>"""
+    return page("Not found | Apratim Phadke", "Page not found.", body, BASE_PATH, "404.html", "nf")
 
 
 def write(rel, text):
