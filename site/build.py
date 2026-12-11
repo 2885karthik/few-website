@@ -7,6 +7,7 @@ robots.txt at the repository root. No dependencies beyond Python 3.
 Edit content in site/data.py, artwork in site/art.py and diagrams in
 site/diagrams.py, then rebuild."""
 
+import math
 import os
 import sys
 from html import escape as e
@@ -21,6 +22,19 @@ import art  # noqa: E402
 import diagrams  # noqa: E402
 
 BY_SLUG = {p["slug"]: p for p in PROJECTS}
+
+
+def _asset_version():
+    """Short hash of the CSS and JS, so browsers never mix old and new files."""
+    import hashlib
+    h = hashlib.sha1()
+    for rel in ("assets/css/site.css", "assets/js/site.js"):
+        with open(os.path.join(ROOT, rel), "rb") as f:
+            h.update(f.read())
+    return h.hexdigest()[:8]
+
+
+ASSET_V = _asset_version()
 FLAG = [p for p in PROJECTS if p.get("flagship")]
 MORE = [p for p in PROJECTS if not p.get("flagship")]
 for i, p in enumerate(PROJECTS, 1):
@@ -31,8 +45,8 @@ EXT = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11
 DL = '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v7M5 7.5 8 10.5l3-3M3.5 13h9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
-           "%3Crect width='32' height='32' rx='7' fill='%23242522'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' "
-           "font-size='12' fill='%23E9B18D' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E")
+           "%3Crect width='32' height='32' rx='7' fill='%230F2A1F'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' "
+           "font-size='12' fill='%238FDDB8' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E")
 
 # Marks JS as available, and when the site is opened straight from disk
 # (file://) rewrites folder links like projects/ronan/ to .../index.html.
@@ -71,12 +85,12 @@ def page(title, desc, body, root, path, body_class=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta name="theme-color" content="#F7F5F0">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="{FAVICON}">
 <link rel="preload" href="{root}assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 {BOOT_JS}
-<link rel="stylesheet" href="{root}assets/css/site.css">
-<script defer src="{root}assets/js/site.js"></script>
+<link rel="stylesheet" href="{root}assets/css/site.css?v={ASSET_V}">
+<script defer src="{root}assets/js/site.js?v={ASSET_V}"></script>
 </head>
 <body class="{body_class}">
 <a class="skip" href="#main">Skip to content</a>
@@ -209,58 +223,68 @@ def hero():
 </section>"""
 
 
-SPANS = ["s12 v-wide", "s7 v-split", "s5 v-tall", "s5 v-tall", "s7 v-split", "s6 v-tall", "s6 v-photo"]
+# ---------------------------------------------------------------- project wall
+# The projects sit on a curved screen, grouped by main area. Picking an area
+# keeps only its projects on the curve; the rest fly back and fade out.
+
+REGION_ORDER = ["fw", "robo", "linux", "si", "tools", "hw"]
 
 
-def flag_card(p, i):
-    num = nn(p["n"])
-    specs = "".join(f'<li><span class="sv">{e(v)}</span><span class="sl">{e(l)}</span></li>' for v, l in p["specs"][:2])
-    visual = f'<div class="pc-art">{art.art(p["art"])}</div>'
-    if "v-wide" in SPANS[i] or "v-photo" in SPANS[i]:
-        visual = (f'<div class="pc-art pc-photo"><div class="pc-ph">{img("", p["cover"], p["gallery"][0][1])}</div>'
-                  f'<div class="pc-float">{art.art(p["art"])}</div></div>')
-    return f"""<article class="pcard fam-{p['family']} {SPANS[i]} reveal" data-areas="{' '.join(p['areas'])}" data-tilt>
-  <a class="pc-link" href="projects/{p['slug']}/">
-    {visual}
-    <div class="pc-body">
-      <p class="pc-meta mono"><span class="pc-n">{num}</span><span>{e(area_str(p))}</span></p>
-      <h3>{e(p['title'])}</h3>
-      <p class="pc-text">{e(p['card'])}</p>
-      <ul class="pc-specs">{specs}</ul>
-      <span class="pc-cta">Open project {ARROW}</span>
-    </div>
-  </a>
-</article>"""
+def wall_order():
+    """Projects sorted so each area forms one block on the curve."""
+    return sorted(PROJECTS, key=lambda p: (REGION_ORDER.index(p["areas"][0]), p["n"]))
 
 
-def more_card(p):
-    meta = f'<span class="tag-st mono">{e(p["meta"])}</span>' if p.get("meta") else ""
-    return f"""<article class="mcard fam-{p['family']} reveal" data-areas="{' '.join(p['areas'])}" data-tilt>
-  <a class="mc-link" href="projects/{p['slug']}/">
-    <div class="mc-art">{art.art(p['art'])}</div>
-    <p class="mc-meta mono"><span>{nn(p['n'])}</span>{meta}</p>
-    <h3 class="mc-t mono">{e(p['short'])}</h3>
-    <p class="mc-text">{e(p['card'])}</p>
-    <p class="mc-id mono">{e(p['ident'])}</p>
-  </a>
+def wall_panel(p):
+    specs = "".join(f'<li><span class="sv">{e(v)}</span><span class="sl">{e(l)}</span></li>' for v, l in p["specs"][:3])
+    specs = f'<ul class="wpi-specs">{specs}</ul>' if specs else ""
+    status = f'<p class="wpi-status small"><span class="pulse-dot" aria-hidden="true"></span>{e(p["status"])}</p>' if p["status"] else ""
+    kind = "Flagship" if p.get("flagship") else "Project"
+    return f"""<article class="wpi fam-{p['family']}" data-i="{p['n'] - 1}" hidden>
+  <div class="wpi-main">
+    <p class="wpi-meta mono"><span class="wpi-n">{nn(p['n'])}</span>{kind} · {e(area_str(p))}</p>
+    <h3>{e(p['title'])}</h3>
+    <p class="wpi-text">{e(p['tagline'])}</p>
+    {status}
+  </div>
+  <div class="wpi-side">
+    {specs}
+    <ul class="tags">{chips(p['tags'][:5], 'chip mono')}</ul>
+    <a class="btn btn-ink wpi-go" href="projects/{p['slug']}/">Open project {ARROW}</a>
+  </div>
 </article>"""
 
 
 def projects():
-    filters = f'<button class="flt" aria-pressed="true" data-f="all">All <span>{len(PROJECTS)}</span></button>'
+    filters = f'<button class="flt" aria-pressed="true" data-f="all" data-label="All projects">All <span>{len(PROJECTS)}</span></button>'
     for k, v in AREAS:
         c = sum(1 for p in PROJECTS if k in p["areas"])
         fam = k if k in ("fw", "robo", "linux", "si", "hw") else "hw"
-        filters += f'<button class="flt fam-{fam}" aria-pressed="false" data-f="{k}">{e(v)} <span>{c}</span></button>'
-    return f"""<section class="sec" id="projects" aria-labelledby="proj-h">
+        filters += f'<button class="flt fam-{fam}" aria-pressed="false" data-f="{k}" data-label="{e(v)}">{e(v)} <span>{c}</span></button>'
+    tiles = []
+    for k, p in enumerate(wall_order()):
+        tiles.append(
+            f'<li class="wt fam-{p["family"]}" data-k="{k}" data-areas="{" ".join(p["areas"])}">'
+            f'<a href="projects/{p["slug"]}/" data-i="{p["n"] - 1}">'
+            f'<span class="wt-art">{art.art(p["art"])}</span>'
+            f'<span class="wt-n mono">{nn(p["n"])}</span>'
+            f'<span class="wt-t">{e(p["short"])}</span>'
+            f'<span class="wt-a mono">{e(AREA_NAME[p["areas"][0]])}</span></a></li>')
+    panels = "".join(wall_panel(p) for p in PROJECTS)
+    return f"""<section class="sec sec-proj" id="projects" aria-labelledby="proj-h">
   <div class="wrap">
-    {head("02", "Projects", '<span id="proj-h">Selected work</span>', f"{len(FLAG)} flagship · {len(MORE)} more.")}
+    {head("02", "Projects", '<span id="proj-h">Selected work</span>', f"{len(PROJECTS)} projects across firmware, robotics, Linux, silicon and hardware. Hover a tile to read it, or wait and the screen walks you through them.")}
     <div class="filters" role="group" aria-label="Filter projects by area" data-filters>{filters}</div>
-    <p class="filter-count mono" aria-live="polite" data-count></p>
-    <div class="flag-grid">{''.join(flag_card(p, i) for i, p in enumerate(FLAG))}</div>
-    <div class="more-head reveal"><p class="label mono">More projects</p><span class="rule"></span></div>
-    <div class="more-grid">{''.join(more_card(p) for p in MORE)}</div>
-    <p class="empty" data-empty hidden>No projects in this area.</p>
+    <div class="wall" data-wall>
+      <div class="w-stage" data-wstage>
+        <ol class="w-tiles" aria-label="All projects">{''.join(tiles)}</ol>
+      </div>
+      <aside class="w-panel" aria-label="Project details">
+        <div class="w-bar" aria-hidden="true"><span class="mono" data-count>All projects · {len(PROJECTS)}</span><span class="w-tour mono" data-tour>Auto-tour</span></div>
+        <div class="w-prog" aria-hidden="true"><span></span></div>
+        {panels}
+      </aside>
+    </div>
   </div>
 </section>"""
 
