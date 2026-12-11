@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STM32 UART bootloader with CRC32 validation | Apratim Phadke</title>
+<meta name="description" content="Fail-safe UART firmware updates for an STM32F411 BlackPill, in a HAL version and a bare-metal version. A project by Apratim Phadke.">
+<link rel="canonical" href="https://apratimphadke.github.io/projects/stm32-bootloader/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="STM32 UART bootloader with CRC32 validation | Apratim Phadke">
+<meta property="og:description" content="Fail-safe UART firmware updates for an STM32F411 BlackPill, in a HAL version and a bare-metal version. A project by Apratim Phadke.">
+<meta property="og:url" content="https://apratimphadke.github.io/projects/stm32-bootloader/">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23242522'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='12' fill='%23E9B18D' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');
+if (location.protocol === 'file:') addEventListener('DOMContentLoaded', () => {
+  for (const a of document.querySelectorAll('a[href]')) {
+    const h = a.getAttribute('href');
+    if (/^[a-z]+:/i.test(h) || h.startsWith('#')) continue;
+    const i = h.indexOf('#'), p = i < 0 ? h : h.slice(0, i), f = i < 0 ? '' : h.slice(i);
+    if (p.endsWith('/')) a.setAttribute('href', p + 'index.html' + f);
+  }
+});</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script defer src="../../assets/js/site.js"></script>
+</head>
+<body class="projpage">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" data-nav>
+  <div class="wrap nav-inner">
+    <a class="mark" href="../../#top" aria-label="Apratim Phadke, home"><span class="mark-box">AP</span><span class="mark-name">Apratim Phadke</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+    <nav id="nav-menu" class="nav-menu" aria-label="Primary">
+      <ul><li><a href="../../#projects">projects</a></li><li><a href="../../#experience">experience</a></li><li><a href="../../#skills">skills</a></li><li><a href="../../#about">about</a></li><li><a href="../../#contact">contact</a></li></ul>
+      <div class="nav-cv">
+        <a class="btn btn-sm" href="../../assets/docs/resume-vlsi.pdf">Resume (VLSI/DV)</a>
+        <a class="btn btn-sm btn-ink" href="../../assets/docs/resume-embedded.pdf">Resume (Embedded)</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="proj fam-fw lay-flow">
+  <div class="proj-bg" aria-hidden="true"></div>
+  <header class="ph wrap">
+  <nav class="crumbs mono" aria-label="Breadcrumb"><a href="../../#top">intro</a><span>/</span><a href="../../#projects">projects</a><span>/</span><span aria-current="page">project 09</span></nav>
+  <div class="ph-grid">
+    <div class="ph-copy">
+      <p class="ph-num mono">09<span> / 21</span></p>
+      <h1>STM32 UART bootloader with CRC32 validation</h1>
+      <p class="lead">Fail-safe UART firmware updates for an STM32F411 BlackPill, in a HAL version and a bare-metal version.</p>
+      <p class="status"><span class="pulse-dot" aria-hidden="true"></span>Two versions: HAL and bare-metal</p>
+      <ul class="tags"><li class="chip mono">Firmware &amp; RTOS</li></ul>
+      <div class="actions"><a class="btn" href="https://github.com/ApratimPhadke/STM32_Bootloader_Application_Project" rel="noopener">HAL version <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a class="btn" href="https://github.com/ApratimPhadke/Simple-Bootloader" rel="noopener">Bare-metal version <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><a class="btn" href="../../assets/docs/resume-embedded.pdf"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v7M5 7.5 8 10.5l3-3M3.5 13h9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg> Resume</a></div>
+    </div>
+    <figure class="pv pv-art" data-tilt><div class="pv-panel"><svg class="art art-sm" viewBox="0 0 160 100" aria-hidden="true" focusable="false"><g class="pl2"><rect x="56" y="10" width="48" height="80" class="f-paper s-ink" stroke-width="1"/><rect x="56" y="70" width="48" height="20" class="f-soft"/><rect x="56" y="24" width="48" height="46" class="f-acc"/></g><g class="pl3"><text x="52" y="84" font-size="7" class="mono f-ink" text-anchor="end" >BOOT</text><text x="52" y="50" font-size="7" class="mono f-ink" text-anchor="end" >APP</text><text x="108" y="72" font-size="7" class="mono f-ink" text-anchor="start" >0x08004000</text></g></svg></div></figure>
+  </div>
+  <dl class="synopsis"><div><dt class="label mono">Platform</dt><dd>STM32F411CEU6 (BlackPill)</dd></div><div><dt class="label mono">Interfaces</dt><dd>UART; SWD via ST-Link V2</dd></div><div><dt class="label mono">Tools</dt><dd>C, STM32CubeIDE, STM32CubeProgrammer</dd></div><div><dt class="label mono">Stack</dt><dd><ul class="tags"><li class="chip mono">C</li><li class="chip mono">STM32CubeIDE</li><li class="chip mono">STM32CubeProgrammer</li><li class="chip mono">STM32F411CEU6</li><li class="chip mono">UART</li><li class="chip mono">SWD</li><li class="chip mono">ST-Link V2</li></ul></dd></div></dl>
+</header>
+  <div class="wrap"><ul class="specband"><li class="reveal"><span class="sv">CRC32</span><span class="sl">validation before boot</span></li><li class="reveal"><span class="sv">0x08004000</span><span class="sl">application start address</span></li><li class="reveal"><span class="sv">UART</span><span class="sl">firmware update</span></li></ul></div>
+  <div class="wrap blocks"><section class="blk blk-built reveal"><div class="blk-label"><p class="mono label"><span>01</span> What I built</p></div><div class="blk-body"><ul class="bt-grid"><li class="bt"><p class="mono bt-k">Partitioning</p><p>Bootloader and application in separate flash regions; the application starts at 0x08004000.</p></li><li class="bt"><p class="mono bt-k">Update flow</p><p>The PA0 button selects bootloader mode; the bootloader erases, writes the data, computes CRC32, writes a header and marks the firmware valid.</p></li><li class="bt"><p class="mono bt-k">Fail-safe boot</p><p>On reset it jumps to the application only if the image is marked valid.</p></li><li class="bt"><p class="mono bt-k">Bare-metal version</p><p>Simple-Bootloader: the same idea in C for the STM32F411CEUx, without HAL or middleware.</p></li></ul></div></section><section class="blk blk-memmap reveal"><div class="blk-label"><p class="mono label"><span>02</span> Flash layout</p></div><div class="blk-body"><div class="memmap" data-tilt><div class="mm-col"><div class="mm mm-app"><span>Application</span><span class="mono">0x08004000</span></div><div class="mm mm-boot"><span>Bootloader</span><span class="mono">flash base</span></div></div><ul class="mm-notes"><li><span class="mono">CRC32</span> checked before the jump</li><li><span class="mono">VALID</span> flag in the image header</li><li><span class="mono">PA0</span> held at reset selects bootloader mode</li></ul></div></div></section><section class="blk blk-steps reveal"><div class="blk-label"><p class="mono label"><span>03</span> How an update works</p></div><div class="blk-body"><ol class="steps"><li><span class="st-n mono">01</span><p class="st-k">PA0</p><p class="small">Press PA0 to enter bootloader mode.</p></li><li><span class="st-n mono">02</span><p class="st-k">Send</p><p class="small">Send the firmware over UART.</p></li><li><span class="st-n mono">03</span><p class="st-k">Write</p><p class="small">Erase and write the application region.</p></li><li><span class="st-n mono">04</span><p class="st-k">CRC32</p><p class="small">Compute CRC32 over the image.</p></li><li><span class="st-n mono">05</span><p class="st-k">Mark</p><p class="small">Write the header and mark the firmware valid.</p></li><li><span class="st-n mono">06</span><p class="st-k">Boot</p><p class="small">On reset, jump to the application at 0x08004000.</p></li></ol></div></section><section class="blk blk-gallery reveal"><div class="blk-label"><p class="mono label"><span>04</span> Photos</p></div><div class="blk-body"><ul class="gallery g-n2" aria-label="STM32 UART bootloader with CRC32 validation images"><li class="g-it" style="--k:0"><a href="../../assets/img/stm32-blackpill.webp" data-lightbox data-cap="The STM32F411 BlackPill board on a breadboard with the power and user LEDs lit and four jumper wires attached"><img src="../../assets/img/stm32-blackpill.webp" alt="The STM32F411 BlackPill board on a breadboard with the power and user LEDs lit and four jumper wires attached" loading="lazy" decoding="async"></a><p class="g-cap small">The STM32F411 BlackPill board on a breadboard with the power and user LEDs lit and four jumper wires attached</p></li><li class="g-it" style="--k:1"><a href="../../assets/img/stm32-stlink.webp" data-lightbox data-cap="The ST-Link V2 debugger used to flash the bootloader and application"><img src="../../assets/img/stm32-stlink.webp" alt="The ST-Link V2 debugger used to flash the bootloader and application" loading="lazy" decoding="async"></a><p class="g-cap small">The ST-Link V2 debugger used to flash the bootloader and application</p></li></ul></div></section></div>
+  <div class="wrap see-wrap"><p class="label mono">See also</p><ul class="see-list"><li><a class="see fam-fw" href="../../projects/kronos-rtos/"><span class="mono">04</span><span>KRONOS, a preemptive bare-metal RTOS</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></li><li><a class="see" href="../../#projects"><span class="mono">··</span><span>All projects</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></li></ul></div>
+  <nav class="pn wrap" aria-label="More projects"><a class="pn-a fam-linux" href="../../projects/ifm-cr1204-benchmark/"><span class="label mono">← previous · 08</span><span>Camera benchmarking on the ifm ecomatDisplay CR1204</span></a><a class="pn-a pn-next fam-si" href="../../projects/apb-soc-fpga/"><span class="label mono">next · 10 →</span><span>APB SoC with UART and I2C on an Artix-7 FPGA</span></a></nav>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <p class="foot-name">Apratim Phadke</p>
+      <p class="small foot-sub">Electronics &amp; embedded systems · Pune, India</p>
+    </div>
+    <ol class="foot-idx"><li><a href="../../#top"><span class="mono">01</span> Intro</a></li><li><a href="../../#projects"><span class="mono">02</span> Projects</a></li><li><a href="../../#experience"><span class="mono">03</span> Experience</a></li><li><a href="../../#skills"><span class="mono">04</span> Skills</a></li><li><a href="../../#about"><span class="mono">05</span> About</a></li><li><a href="../../#contact"><span class="mono">06</span> Contact</a></li></ol>
+    <p class="mono label foot-note">© 2026 Apratim Phadke</p>
+  </div>
+</footer>
+</body>
+</html>

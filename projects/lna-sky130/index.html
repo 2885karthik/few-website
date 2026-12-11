@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.4 GHz CMOS LNA on Sky130 | Apratim Phadke</title>
+<meta name="description" content="Inductively degenerated cascode LNA, simulated in ngspice. A project by Apratim Phadke.">
+<link rel="canonical" href="https://apratimphadke.github.io/projects/lna-sky130/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2.4 GHz CMOS LNA on Sky130 | Apratim Phadke">
+<meta property="og:description" content="Inductively degenerated cascode LNA, simulated in ngspice. A project by Apratim Phadke.">
+<meta property="og:url" content="https://apratimphadke.github.io/projects/lna-sky130/">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23242522'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='12' fill='%23E9B18D' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');
+if (location.protocol === 'file:') addEventListener('DOMContentLoaded', () => {
+  for (const a of document.querySelectorAll('a[href]')) {
+    const h = a.getAttribute('href');
+    if (/^[a-z]+:/i.test(h) || h.startsWith('#')) continue;
+    const i = h.indexOf('#'), p = i < 0 ? h : h.slice(0, i), f = i < 0 ? '' : h.slice(i);
+    if (p.endsWith('/')) a.setAttribute('href', p + 'index.html' + f);
+  }
+});</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script defer src="../../assets/js/site.js"></script>
+</head>
+<body class="projpage">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" data-nav>
+  <div class="wrap nav-inner">
+    <a class="mark" href="../../#top" aria-label="Apratim Phadke, home"><span class="mark-box">AP</span><span class="mark-name">Apratim Phadke</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+    <nav id="nav-menu" class="nav-menu" aria-label="Primary">
+      <ul><li><a href="../../#projects">projects</a></li><li><a href="../../#experience">experience</a></li><li><a href="../../#skills">skills</a></li><li><a href="../../#about">about</a></li><li><a href="../../#contact">contact</a></li></ul>
+      <div class="nav-cv">
+        <a class="btn btn-sm" href="../../assets/docs/resume-vlsi.pdf">Resume (VLSI/DV)</a>
+        <a class="btn btn-sm btn-ink" href="../../assets/docs/resume-embedded.pdf">Resume (Embedded)</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="proj fam-si lay-figure">
+  <div class="proj-bg" aria-hidden="true"></div>
+  <header class="ph wrap">
+  <nav class="crumbs mono" aria-label="Breadcrumb"><a href="../../#top">intro</a><span>/</span><a href="../../#projects">projects</a><span>/</span><span aria-current="page">project 11</span></nav>
+  <div class="ph-grid">
+    <div class="ph-copy">
+      <p class="ph-num mono">11<span> / 21</span></p>
+      <h1>2.4 GHz CMOS LNA on Sky130</h1>
+      <p class="lead">Inductively degenerated cascode LNA, simulated in ngspice.</p>
+      <p class="status"><span class="pulse-dot" aria-hidden="true"></span>Simulated (ngspice)</p>
+      <ul class="tags"><li class="chip mono">Silicon / VLSI</li></ul>
+      <div class="actions"><a class="btn" href="../../assets/docs/resume-embedded.pdf"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v7M5 7.5 8 10.5l3-3M3.5 13h9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg> Resume</a></div>
+    </div>
+    <figure class="pv pv-art" data-tilt><div class="pv-panel"><svg class="art art-sm" viewBox="0 0 160 100" aria-hidden="true" focusable="false"><g class="pl2 s-ink nf" stroke-width="1.4"><path d="M10 64 H44"/><path d="M58 44 v40 M64 50 v28 M64 54 h18 v-26 M64 74 h18 v6"/><path d="M82 28 h0 M74 28 v-12 h16 v12 M82 16 V8"/><path d="M82 80 c6 2 6 6 0 8 c-6 2 -6 6 0 8"/><path d="M90 22 H150"/></g><g class="pl3"><text x="10" y="56" font-size="7" class="mono f-ink" text-anchor="start" >RF IN</text><text x="150" y="16" font-size="7" class="mono f-ink" text-anchor="end" >RF OUT</text><circle cx="44" cy="64" r="3" class="f-acc"/><circle cx="150" cy="22" r="3" class="f-acc"/></g></svg></div></figure>
+  </div>
+  <dl class="synopsis"><div><dt class="label mono">Platform</dt><dd>Sky130</dd></div><div><dt class="label mono">Tools</dt><dd>ngspice</dd></div><div><dt class="label mono">Stack</dt><dd><ul class="tags"><li class="chip mono">Sky130</li><li class="chip mono">ngspice</li><li class="chip mono">RF</li><li class="chip mono">cascode</li></ul></dd></div></dl>
+</header>
+  <div class="wrap"><ul class="specband"><li class="reveal"><span class="sv">15 dB</span><span class="sl">gain</span></li><li class="reveal"><span class="sv">&lt; 2.2 dB</span><span class="sl">noise figure across corners</span></li><li class="reveal"><span class="sv">&lt; −12 dB</span><span class="sl">S11</span></li></ul></div>
+  <div class="wrap blocks"><section class="blk blk-built reveal"><div class="blk-label"><p class="mono label"><span>01</span> What I built</p></div><div class="blk-body"><p class="built-p">A 2.4 GHz inductively degenerated cascode CMOS LNA on Sky130, simulated in ngspice.</p></div></section><section class="blk blk-diagram reveal"><div class="blk-label"><p class="mono label"><span>02</span> How it works</p></div><div class="blk-body"><figure class="dg-fig"><div class="dg-panel" data-tilt><svg class="diagram" viewBox="0 0 914 90" role="img" aria-label="LNA signal path (block level)."><path d="M194 47.0 H220.0 V47.0 H246" class="dg-wire"/><path d="M194 47.0 H220.0 V47.0 H246" class="dg-pulse" pathLength="100" style="--d:0.00s"/><path d="M430 47.0 H456.0 V47.0 H482" class="dg-wire"/><path d="M430 47.0 H456.0 V47.0 H482" class="dg-pulse" pathLength="100" style="--d:0.45s"/><path d="M666 47.0 H692.0 V47.0 H718" class="dg-wire"/><path d="M666 47.0 H692.0 V47.0 H718" class="dg-pulse" pathLength="100" style="--d:0.90s"/><g class="dg-node"><rect x="10" y="18" width="184" height="58" rx="3"/><rect x="10" y="18" width="3" height="58" class="dg-tick"/><text x="24" y="43" class="dg-title">RF in</text><text x="24" y="61" class="mono dg-sub">2.4 GHz</text></g><g class="dg-node hl"><rect x="246" y="18" width="184" height="58" rx="3"/><rect x="246" y="18" width="3" height="58" class="dg-tick"/><text x="260" y="43" class="dg-title">Input device</text><text x="260" y="61" class="mono dg-sub">inductive degeneration</text></g><g class="dg-node hl"><rect x="482" y="18" width="184" height="58" rx="3"/><rect x="482" y="18" width="3" height="58" class="dg-tick"/><text x="496" y="43" class="dg-title">Cascode device</text></g><g class="dg-node"><rect x="718" y="18" width="184" height="58" rx="3"/><rect x="718" y="18" width="3" height="58" class="dg-tick"/><text x="732" y="43" class="dg-title">RF out</text><text x="732" y="61" class="mono dg-sub">15 dB gain</text></g></svg></div><figcaption class="mono small">FIG. 1 — LNA signal path (block level).</figcaption></figure></div></section><section class="blk blk-verify reveal"><div class="blk-label"><p class="mono label"><span>03</span> Verification</p></div><div class="blk-body"><div class="evidence"><ul><li><span class="ok mono" aria-hidden="true">PASS</span><span>S11 &lt; −12 dB</span></li><li><span class="ok mono" aria-hidden="true">PASS</span><span>15 dB gain</span></li><li><span class="ok mono" aria-hidden="true">PASS</span><span>Noise figure &lt; 2.2 dB across corners</span></li></ul></div></div></section></div>
+  <div class="wrap see-wrap"><p class="label mono">See also</p><ul class="see-list"><li><a class="see fam-si" href="../../projects/sar-adc-sky130/"><span class="mono">05</span><span>8-bit SAR ADC, RTL to GDS on Sky130</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></li><li><a class="see fam-si" href="../../projects/sram-6t/"><span class="mono">12</span><span>6T SRAM cell in Cadence Virtuoso</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></li><li><a class="see" href="../../#projects"><span class="mono">··</span><span>All projects</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></li></ul></div>
+  <nav class="pn wrap" aria-label="More projects"><a class="pn-a fam-si" href="../../projects/apb-soc-fpga/"><span class="label mono">← previous · 10</span><span>APB SoC with UART and I2C on an Artix-7 FPGA</span></a><a class="pn-a pn-next fam-si" href="../../projects/sram-6t/"><span class="label mono">next · 12 →</span><span>6T SRAM cell in Cadence Virtuoso</span></a></nav>
+</article>
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <p class="foot-name">Apratim Phadke</p>
+      <p class="small foot-sub">Electronics &amp; embedded systems · Pune, India</p>
+    </div>
+    <ol class="foot-idx"><li><a href="../../#top"><span class="mono">01</span> Intro</a></li><li><a href="../../#projects"><span class="mono">02</span> Projects</a></li><li><a href="../../#experience"><span class="mono">03</span> Experience</a></li><li><a href="../../#skills"><span class="mono">04</span> Skills</a></li><li><a href="../../#about"><span class="mono">05</span> About</a></li><li><a href="../../#contact"><span class="mono">06</span> Contact</a></li></ol>
+    <p class="mono label foot-note">© 2026 Apratim Phadke</p>
+  </div>
+</footer>
+</body>
+</html>
